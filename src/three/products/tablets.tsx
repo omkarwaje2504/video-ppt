@@ -197,21 +197,36 @@ export function CardHolder({ v }: ProductProps) {
   );
 }
 
-function FrontCard({ q, turned, g, at, lean }: { q: string; turned: boolean; g: Geo; at: V3; lean: number }) {
-  const front = useArt(`card_${q}_front`), back = useArt(`card_${q}_back`), ref = useRef<THREE.Group>(null), k = useEase(turned ? 1 : 0, 4.2);
+/** One printed card: question in front, answer and QR code behind. */
+function Card({ q, g }: { q: string; g: Geo }) {
+  const front = useArt(`card_${q}_front`), back = useArt(`card_${q}_back`);
   const [f, b, side] = useMemo(() => {
     const [f, r] = splitFaces(flatUV(g, [-42.8, 0, 42.8, 54.4]), 1), [b, s] = splitFaces(flatUV(r, [-42.8, 0, 42.8, 54.4], "-z"), -1); return [f, b, s];
   }, [g]);
+  const lac = { roughness: 0.4, specularIntensity: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.1 };
+  return (
+    <>
+      <mesh geometry={f} castShadow receiveShadow><meshPhysicalMaterial map={front} {...lac} /></mesh>
+      <mesh geometry={b} castShadow><meshPhysicalMaterial map={back} {...lac} /></mesh>
+      <mesh geometry={side}><meshStandardMaterial color="#e9f3f6" roughness={0.5} /></mesh>
+    </>
+  );
+}
+
+/** Slide 5: a single card to turn over, with the same corners as the flat card in the PPT. */
+export function QuestionCard() {
+  const g = useMemo(() => {
+    const w = 42.8, h = 54.4, r = 3.4, s = new THREE.Shape(); s.moveTo(r - w, 0); s.absarc(w - r, r, r, -Math.PI / 2, 0); s.absarc(w - r, h - r, r, 0, Math.PI / 2); s.absarc(r - w, h - r, r, Math.PI / 2, Math.PI); s.absarc(r - w, r, r, Math.PI, 1.5 * Math.PI);
+    return new THREE.ExtrudeGeometry(s, { depth: 0.8, bevelEnabled: false, curveSegments: 16 }).translate(0, 0, -0.4);
+  }, []);
+  return <Card q="thirst" g={g} />;
+}
+
+function FrontCard({ q, turned, g, at, lean }: { q: string; turned: boolean; g: Geo; at: V3; lean: number }) {
+  const ref = useRef<THREE.Group>(null), k = useEase(turned ? 1 : 0, 4.2);
   useFrame(() => {
     const o = ref.current; if (!o) return; const t = k.current, up = Math.min(1, t * 1.6), turn = THREE.MathUtils.smoothstep(t, 0.3, 1);
     o.position.set(at[0], at[1] + up * 32, at[2] + Math.sin(turn * Math.PI) * 24 + turn * 18); o.rotation.set(lean * (1 - up), turn * Math.PI, 0);
   });
-  const lac = { roughness: 0.4, specularIntensity: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.1 };
-  return (
-    <group ref={ref}>
-      <mesh geometry={f} castShadow receiveShadow><meshPhysicalMaterial map={front} {...lac} /></mesh>
-      <mesh geometry={b} castShadow><meshPhysicalMaterial map={back} {...lac} /></mesh>
-      <mesh geometry={side}><meshStandardMaterial color="#e9f3f6" roughness={0.5} /></mesh>
-    </group>
-  );
+  return <group ref={ref}><Card q={q} g={g} /></group>;
 }

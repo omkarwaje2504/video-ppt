@@ -9,7 +9,9 @@
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/carlito": "^5.3.1",
     "@fontsource/handlee": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "next": "16.5.3",

@@ -4,8 +4,8 @@ export const Label = ({ side, dot, children }: { side: "left" | "right"; dot?: b
 
 export const Ribbon = ({ items }: { items: string[] }) => <ol className="ribbon">{items.map((t, i) => <li key={t} className={`r${i}`}>{t}</li>)}</ol>;
 
-export function Head({ title, one, two, touch }: { title: string; one: string; two: string[]; touch?: string }) {
-  return <header className="head"><h1>{title}<i aria-hidden /></h1><div><p>{one}</p><p className={touch ? "mint mouse" : "mint"}>{two.map((t, i) => <span key={t}>{i > 0 && <em> · </em>}{t}</span>)}</p>{touch && <p className="mint touch">{touch}</p>}</div></header>;
+export function Head({ title, one, two }: { title: string; one: string; two: string[] }) {
+  return <header className="head"><h1>{title}<i aria-hidden /></h1><div><p>{one}</p><p className="mint">{two.map((t, i) => <span key={t}>{i > 0 && <em> · </em>}{t}</span>)}</p></div></header>;
 }
 
 const smile = <g fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"><path d="M32 52q7-9 14 0" /><path d="M54 52q7-9 14 0" /></g>;

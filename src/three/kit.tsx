@@ -8,7 +8,7 @@ export type Geo = THREE.BufferGeometry;
 export type V3 = [number, number, number];
 export type Values = Record<string, number | string | boolean>;
 /** Every product draws in millimetres: Y up, floor at 0, front towards +Z. */
-export type ProductProps = { v: Values; report: (text: string[]) => void };
+export type ProductProps = { v: Values; report?: (text: string[]) => void };
 
 /* Print-true colours: nothing changes up to 90% brightness, then each channel rolls off softly, so highlights turn clean white like in the design pictures. */
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace("vec3 CustomToneMapping( vec3 color ) { return color; }",

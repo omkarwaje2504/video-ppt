@@ -1,7 +1,7 @@
 """Approved PPT pictures, small copies for the Compare button."""
 from pathlib import Path
 from PIL import Image
-G = Path(__file__).resolve().parents[3] / "glyree"; O = Path(__file__).resolve().parents[2] / "public/glyree/ref"; O.mkdir(parents=True, exist_ok=True)
+G = Path(__file__).resolve().parents[3] / "glyree"; O = Path(__file__).resolve().parents[2] / "models/glyree/ref"; O.mkdir(parents=True, exist_ok=True)
 I = "mockups/images/"
 P = {"p1-pen": I + "sm-puzzle-stand_v3-clean", "p1-doctor": I + "sm-tablet-caricature_v3", "p1-bell": I + "sm-tablet-bell_v2", "p2": I + "m-card-holder_v1", "p3": I + "sm-sugar-lamp_v2", "p4": I + "m-spinner_v3", "p5": I + "sm-magic-mug_v3",
      "p6": I + "m-tent-blank_v5", "p6-back": I + "m-tent-blank_v3", "p7": I + "sm-first-dream_v4", "p7-back": I + "sm-first-dream-back_v3",

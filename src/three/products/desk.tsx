@@ -148,11 +148,11 @@ export function Spinner({ v, report }: ProductProps) {
   const ring = useRef<THREE.Group>(null), s = useRef({ seen: 0, from: 0, to: 0, t: 1 });
   useFrame((_, dt) => {
     const q = s.current, n = Number(v.spin);
-    if (n !== q.seen) { q.seen = n; q.from = q.to; const step = STILL.on ? 1 : Math.floor(Math.random() * 12); q.to = q.from + 360 * 5 + step * 30; q.t = 0; report([]); }
+    if (n !== q.seen) { q.seen = n; q.from = q.to; const step = STILL.on ? 1 : Math.floor(Math.random() * 12); q.to = q.from + 360 * 5 + step * 30; q.t = 0; report?.([]); }
     if (q.t < 1) {
       q.t = Math.min(1, q.t + dt / 4.4); const e = 1 - (1 - q.t) ** 3.4;
       ring.current!.rotation.z = -THREE.MathUtils.degToRad(q.from + (q.to - q.from) * e);
-      if (q.t >= 1) { const a = (((315 + q.to) % 360) + 360) % 360, b = (a + 180) % 360, [d, x] = a > 180 ? [a, b] : [b, a]; report(["Do", ...WHEEL[d], "Don't", ...WHEEL[x]]); }
+      if (q.t >= 1) { const a = (((315 + q.to) % 360) + 360) % 360, b = (a + 180) % 360, [d, x] = a > 180 ? [a, b] : [b, a]; report?.(["Do", ...WHEEL[d], "Don't", ...WHEEL[x]]); }
     }
   });
   return (
