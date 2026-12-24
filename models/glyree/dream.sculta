@@ -1,0 +1,3 @@
+units("mm")
+panel = load("mesh/dream.obj", yup=false) | rot(90,0,0) | smooth(angle=50, weighted=true)
+slab = box(202,62,10.5, z0=0) | bevel(vertical, 9, segs=8) | bevel(top_rim, 2.6, segs=6) | bevel(bottom_rim, 1, segs=2) | cut(box(181.4,9.2,4, at=(0,0,9.5))) | smooth(angle=50, weighted=true)
